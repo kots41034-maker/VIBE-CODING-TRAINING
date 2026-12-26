@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учебный сайт-справочник: HTML, CSS, JavaScript, Git и React простыми словами.">
+  <meta name="theme-color" content="#06070c">
+  <title>С чего начинается веб — учебный справочник</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Стили встроены прямо в файл, чтобы сайт открывался где угодно -->
+  <style>
+/* ============================================================
+   Переменные и базовые настройки
+   ============================================================ */
+:root {
+  --bg: #06070c;
+  --text: #eef0f8;
+  --muted: #9ca4ba;
+  --soft: #c8cede;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", "Segoe UI", sans-serif;
+  --radius: 22px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --content: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -15%, rgb(99 102 241 / 0.22), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 92% 18%, rgb(34 211 238 / 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 8% 85%, rgb(236 72 153 / 0.09), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  color: #ffffff;
+  background: rgb(129 140 248 / 0.4);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: min(100% - clamp(2rem, 6vw, 4rem), var(--content));
+  min-height: 100vh;
+  margin-inline: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Обёртка для двух слайдов: переключает их JavaScript */
+.slides {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.slide {
+  width: 100%;
+}
+
+.slide.is-entering {
+  animation: slide-enter 0.55s var(--ease-out) both;
+}
+
+/* ============================================================
+   Шапка
+   ============================================================ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 7vw, 5.25rem) clamp(2.25rem, 4.5vw, 3.125rem);
+  text-align: center;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.6rem;
+  padding: 0.5rem 0.95rem 0.5rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #cdd4e8;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  animation: rise 0.8s var(--ease-out) backwards;
+}
+
+.hero__dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 10px #5eead4, 0 0 20px rgb(94 234 212 / 0.6);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+.hero__dot--violet {
+  background: #c084fc;
+  box-shadow: 0 0 10px #c084fc, 0 0 20px rgb(192 132 252 / 0.6);
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: #f7f8fc;
+  animation: rise 0.8s var(--ease-out) 0.1s backwards;
+}
+
+.hero__title:focus {
+  outline: none;
+}
+
+.hero__accent {
+  background: linear-gradient(110deg, #67e8f9 0%, #818cf8 48%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero__lead {
+  max-width: 640px;
+  margin: 1.4rem 0 0;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.68;
+  color: #a8b0c6;
+  text-wrap: pretty;
+  animation: rise 0.8s var(--ease-out) 0.22s backwards;
+}
+
+/* ============================================================
+   Сетка карточек
+   На десктопе 3 колонки (6 долей по 2), нижние две — по центру.
+   ============================================================ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.card {
+  --accent: 255 255 255;
+  position: relative;
+  grid-column: span 2;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(var(--accent) / 0.44);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(
+      155deg,
+      rgb(255 255 255 / 0.065) 0%,
+      rgb(255 255 255 / 0.022) 48%,
+      rgb(var(--accent) / 0.045) 100%
+    );
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / 0.06),
+    0 0 22px -4px rgb(var(--accent) / 0.38),
+    inset 0 0 26px rgb(var(--accent) / 0.055),
+    0 18px 40px -24px rgb(0 0 0 / 0.9);
+  transition:
+    transform 0.35s var(--ease-out),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  animation: rise 0.7s var(--ease-out) backwards;
+}
+
+.card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.card:nth-child(1) { animation-delay: 0.34s; }
+.card:nth-child(2) { animation-delay: 0.42s; }
+.card:nth-child(3) { animation-delay: 0.5s; }
+.card:nth-child(4) { animation-delay: 0.58s; }
+.card:nth-child(5) { animation-delay: 0.66s; }
+
+/* Внутреннее цветное свечение в углу карточки */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 15% 0%, rgb(var(--accent) / 0.18), transparent 58%);
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * Цвета неона для каждой технологии.
+ * Чтобы поменять цвет — измени три числа (R G B) в нужной строке.
+ */
+.card--html { --accent: 255 138 76; }   /* оранжевый */
+.card--css  { --accent: 56 189 248; }   /* голубой */
+.card--js   { --accent: 250 204 21; }   /* жёлтый */
+.card--git  { --accent: 244 114 182; }  /* розовый */
+.card--react { --accent: 52 211 153; }  /* изумрудный */
+
+/* Подсветка при наведении и в открытом состоянии */
+.card:hover,
+.card.is-open {
+  border-color: rgb(var(--accent) / 0.9);
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / 0.2),
+    0 0 34px -4px rgb(var(--accent) / 0.62),
+    0 0 72px -24px rgb(var(--accent) / 0.55),
+    inset 0 0 36px rgb(var(--accent) / 0.1),
+    0 24px 48px -26px rgb(0 0 0 / 0.95);
+}
+
+.card:hover::before,
+.card.is-open::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card.is-open {
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   Кнопка-плитка
+   ============================================================ */
+.card__button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 13.5rem;
+  margin: 0;
+  padding: 1.6rem 1.6rem 1.5rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card__button:focus-visible {
+  outline: none;
+}
+
+/* Видимая обводка фокуса вокруг всей карточки (для клавиатуры) */
+.card:has(.card__button:focus-visible) {
+  outline: 2px solid rgb(var(--accent) / 0.95);
+  outline-offset: 4px;
+}
+
+.card__index {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgb(var(--accent) / 0.95);
+  text-shadow: 0 0 14px rgb(var(--accent) / 0.6);
+}
+
+.card__title {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #f6f7fc;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.card:hover .card__title,
+.card.is-open .card__title {
+  color: #ffffff;
+  text-shadow: 0 0 24px rgb(var(--accent) / 0.55);
+}
+
+.card__tagline {
+  margin-top: 0.45rem;
+  padding-right: 1rem;
+  font-size: 0.97rem;
+  line-height: 1.45;
+  color: #aeb6cc;
+}
+
+.card__icon {
+  position: absolute;
+  top: 1.3rem;
+  right: 1.35rem;
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  color: rgb(var(--accent));
+  background: rgb(var(--accent) / 0.07);
+  border: 1px solid rgb(var(--accent) / 0.42);
+  border-radius: 50%;
+  box-shadow:
+    0 0 16px -4px rgb(var(--accent) / 0.55),
+    inset 0 0 10px rgb(var(--accent) / 0.1);
+  transition:
+    transform 0.4s var(--ease-out),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover .card__icon {
+  background: rgb(var(--accent) / 0.14);
+  box-shadow:
+    0 0 22px -4px rgb(var(--accent) / 0.8),
+    inset 0 0 12px rgb(var(--accent) / 0.16);
+}
+
+/* Плюс превращается в крестик, когда описание раскрыто */
+.card.is-open .card__icon {
+  transform: rotate(45deg);
+  background: rgb(var(--accent) / 0.16);
+}
+
+/* ============================================================
+   Раскрывающееся описание (плавно, через grid-template-rows)
+   ============================================================ */
+.card__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out);
+}
+
+.card__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.card__desc {
+  padding: 0 1.6rem 1.55rem;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--ease-out);
+}
+
+.card__desc p {
+  margin: 0;
+  padding-top: 1rem;
+  font-size: 0.975rem;
+  line-height: 1.68;
+  color: var(--soft);
+  text-wrap: pretty;
+  border-top: 1px solid rgb(var(--accent) / 0.2);
+}
+
+.card.is-open .card__panel {
+  grid-template-rows: 1fr;
+}
+
+.card.is-open .card__desc {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.08s;
+}
+
+/* ============================================================
+   Подсказка и подвал
+   ============================================================ */
+.note {
+  margin: clamp(1.5rem, 3vw, 2rem) auto 0;
+  max-width: 560px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #8b93aa;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.note kbd {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #d7dcf0;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+.footer {
+  margin-top: auto;
+  padding: clamp(2rem, 5vw, 3rem) 0 2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: #7f89a3;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ============================================================
+   Кнопки перехода между слайдами
+   ============================================================ */
+.slide-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: clamp(1.75rem, 3.2vw, 2.25rem);
+}
+
+.slide-nav__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.nav-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.02rem 1.8rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border-radius: 999px;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.nav-btn svg {
+  flex: none;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.nav-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.nav-btn:focus-visible {
+  outline: 2px solid rgb(226 232 255 / 0.95);
+  outline-offset: 4px;
+}
+
+/* Главная кнопка «Далее» в цветах градиента заголовка */
+.nav-btn--primary {
+  padding-inline: 2.05rem 1.85rem;
+  color: #080a14;
+  background: linear-gradient(110deg, #67e8f9 0%, #818cf8 48%, #f472b6 100%);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow:
+    0 0 24px -4px rgb(129 140 248 / 0.75),
+    0 0 52px -12px rgb(244 114 182 / 0.65),
+    inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+
+.nav-btn--primary:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 32px -2px rgb(129 140 248 / 0.95),
+    0 0 72px -10px rgb(244 114 182 / 0.8),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.nav-btn--primary:hover svg {
+  transform: translateX(4px);
+}
+
+/* Спокойная неоновая кнопка «Назад» */
+.nav-btn--ghost {
+  padding-inline: 1.65rem 1.9rem;
+  color: #e8ecfa;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(129 140 248 / 0.48);
+  box-shadow:
+    0 0 24px -8px rgb(129 140 248 / 0.6),
+    inset 0 0 18px rgb(129 140 248 / 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.nav-btn--ghost:hover {
+  transform: translateY(-3px);
+  background: rgb(129 140 248 / 0.12);
+  border-color: rgb(165 180 252 / 0.92);
+  box-shadow:
+    0 0 30px -6px rgb(129 140 248 / 0.82),
+    inset 0 0 22px rgb(129 140 248 / 0.14);
+}
+
+.nav-btn--ghost:hover svg {
+  transform: translateX(-4px);
+}
+
+.slide-nav__caption {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7f89a3;
+}
+
+/* ============================================================
+   Слайд 2 · Вайбкодинг
+   ============================================================ */
+.slide--vibe,
+.slide--quiz {
+  padding-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.vibe__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-bottom: clamp(1.9rem, 4vw, 2.75rem);
+  text-align: center;
+}
+
+.slide--vibe .hero__badge,
+.slide--quiz .hero__badge {
+  margin-bottom: 1.3rem;
+}
+
+.vibe__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5.2vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #f7f8fc;
+  text-wrap: balance;
+}
+
+.vibe__title:focus {
+  outline: none;
+}
+
+.vibe__lead {
+  max-width: 760px;
+  margin: 1.2rem 0 0;
+  font-size: clamp(1rem, 1.55vw, 1.11rem);
+  line-height: 1.68;
+  color: #a8b0c6;
+  text-wrap: pretty;
+}
+
+.vibe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.info-card {
+  --accent: 129 140 248;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.45rem, 2vw, 1.8rem);
+  border: 1px solid rgb(var(--accent) / 0.44);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(
+      155deg,
+      rgb(255 255 255 / 0.065) 0%,
+      rgb(255 255 255 / 0.022) 48%,
+      rgb(var(--accent) / 0.06) 100%
+    );
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / 0.06),
+    0 0 22px -4px rgb(var(--accent) / 0.4),
+    inset 0 0 26px rgb(var(--accent) / 0.06),
+    0 18px 40px -24px rgb(0 0 0 / 0.9);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  animation: rise 0.7s var(--ease-out) backwards;
+}
+
+.info-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 15% 0%, rgb(var(--accent) / 0.2), transparent 58%);
+  opacity: 0.7;
+  transition: opacity 0.4s ease;
+}
+
+.info-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.info-card:hover {
+  border-color: rgb(var(--accent) / 0.85);
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / 0.16),
+    0 0 34px -6px rgb(var(--accent) / 0.58),
+    0 0 64px -22px rgb(var(--accent) / 0.5),
+    inset 0 0 32px rgb(var(--accent) / 0.09),
+    0 24px 48px -26px rgb(0 0 0 / 0.95);
+}
+
+.info-card:hover::before {
+  opacity: 1;
+}
+
+.info-card--what { --accent: 56 189 248; }   /* голубой */
+.info-card--why { --accent: 244 114 182; }   /* розовый */
+.info-card--learn { --accent: 52 211 153; }  /* изумрудный */
+
+.info-card:nth-child(1) { animation-delay: 0.12s; }
+.info-card:nth-child(2) { animation-delay: 0.2s; }
+.info-card:nth-child(3) { animation-delay: 0.28s; }
+
+.info-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.35rem;
+}
+
+.info-card__num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgb(var(--accent) / 0.95);
+  text-shadow: 0 0 14px rgb(var(--accent) / 0.6);
+}
+
+.info-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: rgb(var(--accent));
+  background: rgb(var(--accent) / 0.08);
+  border: 1px solid rgb(var(--accent) / 0.42);
+  border-radius: 50%;
+  box-shadow:
+    0 0 18px -4px rgb(var(--accent) / 0.55),
+    inset 0 0 10px rgb(var(--accent) / 0.1);
+}
+
+.info-card__title {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #f6f7fc;
+  text-wrap: balance;
+}
+
+.info-card__text {
+  margin: 0;
+  font-size: 0.975rem;
+  line-height: 1.68;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.learn-list {
+  display: grid;
+  gap: 0.68rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-list li {
+  position: relative;
+  padding-left: 1.55rem;
+  font-size: 0.945rem;
+  line-height: 1.56;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.learn-list li::before {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.78;
+  color: rgb(var(--accent));
+  text-shadow: 0 0 10px rgb(var(--accent) / 0.6);
+}
+
+.learn-list strong {
+  font-weight: 600;
+  color: #eef1fb;
+}
+
+.vibe__quote {
+  max-width: 760px;
+  margin: clamp(1.9rem, 3.5vw, 2.5rem) auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: #e2e7f5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.vibe__quote .hero__accent {
+  font-weight: 600;
+}
+
+.slide--vibe .slide-nav,
+.slide--quiz .slide-nav {
+  margin-top: clamp(1.5rem, 2.6vw, 1.9rem);
+}
+
+/* ============================================================
+   Слайд 3 · Мини-квиз
+   ============================================================ */
+.quiz {
+  --accent: 129 140 248;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: clamp(1.35rem, 2.8vw, 2.35rem);
+  background:
+    linear-gradient(
+      155deg,
+      rgb(255 255 255 / 0.065) 0%,
+      rgb(255 255 255 / 0.022) 48%,
+      rgb(var(--accent) / 0.06) 100%
+    );
+  border: 1px solid rgb(var(--accent) / 0.44);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / 0.06),
+    0 0 30px -6px rgb(var(--accent) / 0.42),
+    inset 0 0 32px rgb(var(--accent) / 0.055),
+    0 24px 48px -26px rgb(0 0 0 / 0.95);
+  animation: rise 0.7s var(--ease-out) 0.12s backwards;
+}
+
+.quiz::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 15% 0%, rgb(var(--accent) / 0.2), transparent 58%);
+  opacity: 0.7;
+}
+
+.quiz > * {
+  position: relative;
+  z-index: 1;
+}
+
+.quiz__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.quiz__progress-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a5b4fc;
+}
+
+.quiz__score {
+  flex: none;
+  padding: 0.32rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: #b9c1d9;
+  white-space: nowrap;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: 999px;
+}
+
+.quiz__progress-track {
+  height: 6px;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2rem);
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.07);
+  border-radius: 999px;
+}
+
+.quiz__progress-bar {
+  display: block;
+  width: 20%;
+  height: 100%;
+  background: linear-gradient(90deg, #67e8f9 0%, #818cf8 52%, #f472b6 100%);
+  border-radius: inherit;
+  box-shadow: 0 0 14px rgb(129 140 248 / 0.8);
+  transition: width 0.45s var(--ease-out);
+}
+
+.quiz__question {
+  margin: 0 0 1.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #f6f7fc;
+  text-wrap: balance;
+}
+
+.quiz__question:focus {
+  outline: none;
+}
+
+.quiz__options {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-size: 0.975rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #e3e8f5;
+  text-align: left;
+  cursor: pointer;
+  background: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(255 255 255 / 0.11);
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.25s var(--ease-out),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease,
+    color 0.3s ease;
+}
+
+.quiz-option:not(:disabled):hover {
+  transform: translateX(4px);
+  background: rgb(var(--accent) / 0.1);
+  border-color: rgb(var(--accent) / 0.72);
+  box-shadow:
+    0 0 24px -8px rgb(var(--accent) / 0.6),
+    inset 0 0 16px rgb(var(--accent) / 0.06);
+}
+
+.quiz-option:not(:disabled):active {
+  transform: translateX(4px) scale(0.992);
+}
+
+.quiz-option:focus-visible {
+  outline: 2px solid rgb(199 210 254 / 0.95);
+  outline-offset: 3px;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option__letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.05rem;
+  height: 2.05rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #c7d2fe;
+  background: rgb(var(--accent) / 0.12);
+  border: 1px solid rgb(var(--accent) / 0.34);
+  border-radius: 50%;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.quiz-option__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.quiz-option__mark {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  color: #7f89a3;
+  background: rgb(255 255 255 / 0.025);
+  border: 1px solid rgb(255 255 255 / 0.11);
+  border-radius: 50%;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.quiz-option__mark svg {
+  position: absolute;
+  width: 1.15rem;
+  height: 1.15rem;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s var(--ease-out);
+}
+
+/* Правильный ответ: зелёная неоновая галочка */
+.quiz-option.is-correct {
+  color: #f2fff9;
+  background: linear-gradient(110deg, rgb(52 211 153 / 0.16) 0%, rgb(52 211 153 / 0.055) 100%);
+  border-color: rgb(52 211 153 / 0.9);
+  box-shadow:
+    0 0 28px -4px rgb(52 211 153 / 0.6),
+    inset 0 0 22px rgb(52 211 153 / 0.09);
+}
+
+.quiz-option.is-correct .quiz-option__letter {
+  color: #6ee7b7;
+  background: rgb(52 211 153 / 0.15);
+  border-color: rgb(52 211 153 / 0.6);
+  box-shadow: 0 0 14px -2px rgb(52 211 153 / 0.6);
+}
+
+.quiz-option.is-correct .quiz-option__mark {
+  color: #34d399;
+  background: rgb(52 211 153 / 0.15);
+  border-color: rgb(52 211 153 / 0.75);
+  box-shadow:
+    0 0 20px -2px rgb(52 211 153 / 0.85),
+    inset 0 0 10px rgb(52 211 153 / 0.15);
+}
+
+.quiz-option.is-correct .quiz-option__mark svg:first-child {
+  opacity: 1;
+  transform: scale(1);
+  filter: drop-shadow(0 0 6px rgb(52 211 153 / 0.9));
+}
+
+/* Неправильный ответ: красный неоновый крестик */
+.quiz-option.is-wrong {
+  color: #fff4f4;
+  background: linear-gradient(110deg, rgb(248 113 113 / 0.16) 0%, rgb(248 113 113 / 0.055) 100%);
+  border-color: rgb(248 113 113 / 0.9);
+  box-shadow:
+    0 0 28px -4px rgb(248 113 113 / 0.62),
+    inset 0 0 22px rgb(248 113 113 / 0.09);
+}
+
+.quiz-option.is-wrong .quiz-option__letter {
+  color: #fca5a5;
+  background: rgb(248 113 113 / 0.15);
+  border-color: rgb(248 113 113 / 0.6);
+  box-shadow: 0 0 14px -2px rgb(248 113 113 / 0.6);
+}
+
+.quiz-option.is-wrong .quiz-option__mark {
+  color: #f87171;
+  background: rgb(248 113 113 / 0.15);
+  border-color: rgb(248 113 113 / 0.75);
+  box-shadow:
+    0 0 20px -2px rgb(248 113 113 / 0.9),
+    inset 0 0 10px rgb(248 113 113 / 0.15);
+}
+
+.quiz-option.is-wrong .quiz-option__mark svg:last-child {
+  opacity: 1;
+  transform: scale(1);
+  filter: drop-shadow(0 0 6px rgb(248 113 113 / 0.9));
+}
+
+/* Остальные варианты после ответа приглушаются */
+.quiz.is-answered .quiz-option:not(.is-correct):not(.is-wrong) {
+  opacity: 0.48;
+}
+
+.quiz__feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+  padding: 0.95rem 1.05rem;
+  background: rgb(var(--feedback-accent) / 0.08);
+  border: 1px solid rgb(var(--feedback-accent) / 0.36);
+  border-radius: 16px;
+  animation: rise 0.4s var(--ease-out) backwards;
+}
+
+.quiz__feedback.is-correct {
+  --feedback-accent: 52 211 153;
+}
+
+.quiz__feedback.is-wrong {
+  --feedback-accent: 248 113 113;
+}
+
+.quiz__feedback-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: rgb(var(--feedback-accent));
+  background: rgb(var(--feedback-accent) / 0.13);
+  border: 1px solid rgb(var(--feedback-accent) / 0.52);
+  border-radius: 50%;
+  box-shadow:
+    0 0 16px -4px rgb(var(--feedback-accent) / 0.75),
+    inset 0 0 10px rgb(var(--feedback-accent) / 0.12);
+}
+
+.quiz__feedback-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  filter: drop-shadow(0 0 5px rgb(var(--feedback-accent) / 0.8));
+}
+
+.quiz__feedback-body {
+  min-width: 0;
+}
+
+.quiz__feedback-title {
+  margin: 0 0 0.22rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: rgb(var(--feedback-accent));
+}
+
+.quiz__feedback-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #c8cede;
+  text-wrap: pretty;
+}
+
+.quiz__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.3rem;
+}
+
+.quiz-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(0.5rem, 1.5vw, 1rem);
+  text-align: center;
+  animation: rise 0.55s var(--ease-out) backwards;
+}
+
+.quiz-result__ring {
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  height: 9.5rem;
+  background: radial-gradient(circle at 35% 25%, rgb(129 140 248 / 0.24), rgb(10 12 24 / 0.92) 70%);
+  border: 1px solid rgb(129 140 248 / 0.58);
+  border-radius: 50%;
+  box-shadow:
+    0 0 42px -8px rgb(129 140 248 / 0.72),
+    inset 0 0 32px rgb(244 114 182 / 0.12);
+}
+
+.quiz-result__score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.quiz-result__count {
+  font-size: 3.8rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  background: linear-gradient(110deg, #67e8f9 0%, #818cf8 48%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgb(129 140 248 / 0.45));
+}
+
+.quiz-result__total {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #a5b4fc;
+}
+
+.quiz-result__title {
+  margin: 1.55rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #f6f7fc;
+  text-wrap: balance;
+}
+
+.quiz-result__text {
+  max-width: 520px;
+  margin: 0;
+  font-size: 0.99rem;
+  line-height: 1.68;
+  color: #b8c0d6;
+  text-wrap: pretty;
+}
+
+.quiz-result__restart {
+  margin-top: 1.55rem;
+}
+
+.quiz-result__restart svg {
+  transition: transform 0.5s var(--ease-out);
+}
+
+.quiz-result__restart:hover svg {
+  transform: rotate(-180deg);
+}
+
+/* ============================================================
+   Анимации появления
+   ============================================================ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes slide-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   Адаптивность
+   ============================================================ */
+
+/* Планшет: 2 колонки, последняя карточка по центру */
+@media (max-width: 960px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .card,
+  .card:nth-child(4),
+  .card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .card:nth-child(5) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.575rem);
+  }
+
+  .vibe-grid {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
+
+/* Телефон: 1 колонка */
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .card:nth-child(4),
+  .card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .card:nth-child(5) {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .card__button {
+    min-height: 11.75rem;
+    padding: 1.4rem 1.3rem 1.3rem;
+  }
+
+  .card__index {
+    margin-bottom: 1.25rem;
+  }
+
+  .card__title {
+    font-size: 1.9rem;
+  }
+
+  .card__icon {
+    top: 1.15rem;
+    right: 1.2rem;
+  }
+
+  .card__desc {
+    padding: 0 1.3rem 1.4rem;
+  }
+
+  .hero__badge {
+    padding-inline: 0.8rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  .slide--vibe,
+  .slide--quiz {
+    padding-top: 2rem;
+  }
+
+  .vibe__hero {
+    padding-bottom: 1.75rem;
+  }
+
+  .vibe__lead {
+    line-height: 1.62;
+  }
+
+  .info-card {
+    padding: 1.3rem 1.25rem;
+  }
+
+  .info-card__top {
+    margin-bottom: 1.1rem;
+  }
+
+  .info-card__title {
+    font-size: 1.48rem;
+  }
+
+  .vibe__quote {
+    font-size: 1.05rem;
+  }
+
+  .nav-btn {
+    padding: 0.95rem 1.5rem;
+    font-size: 0.98rem;
+  }
+
+  .nav-btn--primary {
+    padding-inline: 1.75rem 1.6rem;
+  }
+
+  .nav-btn--ghost {
+    padding-inline: 1.4rem 1.6rem;
+  }
+
+  .slide-nav__actions {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .slide-nav__actions .nav-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .quiz {
+    padding: 1.25rem 1rem 1.35rem;
+    border-radius: var(--radius);
+  }
+
+  .quiz__top {
+    gap: 0.5rem;
+  }
+
+  .quiz__progress-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  .quiz__score {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.74rem;
+  }
+
+  .quiz__question {
+    margin-bottom: 1.1rem;
+    font-size: 1.35rem;
+  }
+
+  .quiz-option {
+    gap: 0.75rem;
+    padding: 0.8rem;
+    font-size: 0.94rem;
+    border-radius: 14px;
+  }
+
+  .quiz-option__letter {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 0.76rem;
+  }
+
+  .quiz-option__mark {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .quiz__feedback {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .quiz__next {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .quiz-result__ring {
+    width: 8.25rem;
+    height: 8.25rem;
+  }
+
+  .quiz-result__count {
+    font-size: 3.2rem;
+  }
+
+  .quiz-result__total {
+    font-size: 1rem;
+  }
+
+  .quiz-result__restart {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* ============================================================
+   Уважаем настройку «уменьшить движение»
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .card:hover,
+  .card.is-open {
+    transform: none;
+  }
+
+  .quiz-option:not(:disabled):hover,
+  .quiz-option:not(:disabled):active {
+    transform: none;
+  }
+
+  .nav-btn:hover,
+  .nav-btn:active {
+    transform: none;
+  }
+
+  .nav-btn:hover svg {
+    transform: none;
+  }
+}
+
+  </style>
+  <!-- Необязательная подстраховка: если рядом лежит style.css,
+       его правила подхватятся как обычно. Если файл открыт один,
+       достаточно стилей, уже встроенных выше. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <main class="slides">
+
+      <!-- ==================== СЛАЙД 1 · ТЕХНОЛОГИИ ==================== -->
+      <section class="slide slide--cards is-active" id="slide-cards" aria-label="Слайд 1: пять технологий веба">
+        <header class="hero">
+      <p class="hero__badge">
+        <span class="hero__dot" aria-hidden="true"></span>
+        Разработчик сайта BLEX
+      </p>
+      <h1 class="hero__title" data-slide-heading tabindex="-1">С чего начинается <span class="hero__accent">веб</span></h1>
+      и с чего начинаеться ВАЙБКОДИНГ
+      <p class="hero__lead">
+       Привет👋 это пять технологий, из которых собирают современные сайты.
+        Нажми на любую карточку — расскажу простыми словами, зачем она нужна.
+      </p>
+        </header>
+
+        <section class="cards" aria-label="Технологии веб-разработки">
+
+        <!-- HTML -->
+        <article class="card card--html">
+          <button class="card__button" id="toggle-html" type="button" aria-expanded="false" aria-controls="desc-html">
+            <span class="card__index" aria-hidden="true">01</span>
+            <span class="card__title">HTML</span>
+            <span class="card__tagline">Скелет страницы</span>
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="card__panel" id="desc-html" role="region" aria-labelledby="toggle-html" aria-hidden="true" inert>
+            <div class="card__panel-inner">
+              <div class="card__desc">
+                <p>HTML — это разметка страницы. Она говорит браузеру: «здесь заголовок, здесь текст, здесь картинка, а вот кнопка». Сам по себе HTML не делает сайт красивым — он только расставляет смысловые блоки по местам.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CSS -->
+        <article class="card card--css">
+          <button class="card__button" id="toggle-css" type="button" aria-expanded="false" aria-controls="desc-css">
+            <span class="card__index" aria-hidden="true">02</span>
+            <span class="card__title">CSS</span>
+            <span class="card__tagline">Внешний вид и стиль</span>
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="card__panel" id="desc-css" role="region" aria-labelledby="toggle-css" aria-hidden="true" inert>
+            <div class="card__panel-inner">
+              <div class="card__desc">
+                <p>CSS отвечает за внешний вид: цвета, шрифты, отступы, размеры и расположение блоков. Если HTML — это скелет, то CSS — одежда и причёска. Один и тот же набор блоков можно превратить в строгий деловой сайт или в яркий неоновый интерфейс.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- JavaScript -->
+        <article class="card card--js">
+          <button class="card__button" id="toggle-js" type="button" aria-expanded="false" aria-controls="desc-js">
+            <span class="card__index" aria-hidden="true">03</span>
+            <span class="card__title">JavaScript</span>
+            <span class="card__tagline">Оживляет страницу</span>
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="card__panel" id="desc-js" role="region" aria-labelledby="toggle-js" aria-hidden="true" inert>
+            <div class="card__panel-inner">
+              <div class="card__desc">
+                <p>JavaScript оживляет страницу. Он следит за действиями пользователя: нажал кнопку — что-то произошло, ввёл текст — появился результат. Именно он раскрывает карточки на этом сайте и умеет общаться с сервером без перезагрузки страницы.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Git -->
+        <article class="card card--git">
+          <button class="card__button" id="toggle-git" type="button" aria-expanded="false" aria-controls="desc-git">
+            <span class="card__index" aria-hidden="true">04</span>
+            <span class="card__title">Git</span>
+            <span class="card__tagline">Машина времени для кода</span>
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="card__panel" id="desc-git" role="region" aria-labelledby="toggle-git" aria-hidden="true" inert>
+            <div class="card__panel-inner">
+              <div class="card__desc">
+                <p>Git — машина времени для твоего кода. Он сохраняет снимки проекта после каждого важного шага, поэтому можно вернуться к рабочей версии, если что-то сломалось, или работать над проектом вместе с другими людьми. GitHub — это сайт, где такие сохранения хранят в облаке.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- React -->
+        <article class="card card--react">
+          <button class="card__button" id="toggle-react" type="button" aria-expanded="false" aria-controls="desc-react">
+            <span class="card__index" aria-hidden="true">05</span>
+            <span class="card__title">React</span>
+            <span class="card__tagline">Конструктор интерфейсов</span>
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="card__panel" id="desc-react" role="region" aria-labelledby="toggle-react" aria-hidden="true" inert>
+            <div class="card__panel-inner">
+              <div class="card__desc">
+                <p>React — библиотека для сборки интерфейса из готовых кусочков, которые называют компонентами. Например, карточку можно один раз описать и переиспользовать много раз с разными данными. React нужен, когда сайт разрастается и поддерживать его вручную становится тяжело.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        </section>
+
+        <div class="slide-nav">
+          <button class="nav-btn nav-btn--primary" id="next-slide" type="button" aria-controls="slide-vibe">
+            <span>Далее</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+          <p class="slide-nav__caption">Слайд 1 из 3</p>
+        </div>
+
+        <p class="note">
+          Подсказка: нажми на карточку ещё раз, чтобы свернуть описание.
+          Клавиша <kbd>Esc</kbd> тоже работает.
+        </p>
+      </section>
+
+      <!-- ==================== СЛАЙД 2 · ВАЙБКОДИНГ ==================== -->
+      <section class="slide slide--vibe" id="slide-vibe" aria-labelledby="vibe-title" hidden>
+        <header class="vibe__hero">
+          <p class="hero__badge">
+            <span class="hero__dot hero__dot--violet" aria-hidden="true"></span>
+          О вайбкодинге
+          </p>
+          <h2 class="vibe__title" id="vibe-title" data-slide-heading tabindex="-1">Что такое <span class="hero__accent">вайбкодинг</span>?</h2>
+          <p class="vibe__lead">
+            Вайбкодинг — это когда ты описываешь идею обычными словами, а ИИ помогает
+            превратить её в работающий код. Ты остаёшься автором замысла и главным
+            проверяющим, а рутину набора кода делишь с умным помощником.
+          </p>
+        </header>
+
+        <div class="vibe-grid">
+
+          <article class="info-card info-card--what">
+            <div class="info-card__top">
+              <span class="info-card__num" aria-hidden="true">01</span>
+              <span class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="info-card__title">Что это такое</h3>
+            <p class="info-card__text">
+              Вайбкодинг — это подход, при котором задачу формулируют обычными словами,
+              а ИИ пишет первую версию кода. Это не «волшебная кнопка»: код нужно запустить,
+              проверить и понять, что он делает.
+            </p>
+          </article>
+
+          <article class="info-card info-card--why">
+            <div class="info-card__top">
+              <span class="info-card__num" aria-hidden="true">02</span>
+              <span class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="info-card__title">Для чего он нужен</h3>
+            <p class="info-card__text">
+              Чтобы быстрее проходить путь от идеи до работающего прототипа: сайта, игры
+              или Telegram-бота. ИИ берёт на себя рутину и подсказывает синтаксис, а ты
+              думаешь о задаче, дизайне и результате. Так учиться интереснее: код сразу
+              оживает у тебя на глазах.
+            </p>
+          </article>
+
+          <article class="info-card info-card--learn">
+            <div class="info-card__top">
+              <span class="info-card__num" aria-hidden="true">03</span>
+              <span class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10 12 5 2 10l10 5 10-5z"/>
+                  <path d="M6 12.5V17c3.5 2 8.5 2 12 0v-4.5"/>
+                  <path d="M22 10v5.5"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="info-card__title">Чему ты научишься</h3>
+            <ul class="learn-list">
+              <li><strong>Ставить задачу.</strong> Объяснять ИИ, что должно получиться.</li>
+              <li><strong>Читать код.</strong> Понимать, что делают HTML, CSS и JavaScript.</li>
+              <li><strong>Проверять результат.</strong> Находить ошибки и понятно описывать их.</li>
+              <li><strong>Делить на шаги.</strong> Превращать большую идею в маленькие задачи.</li>
+              <li><strong>Думать критически.</strong> Не верить на слово: тестировать и проверять.</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <p class="vibe__quote">
+          Ты не просто просишь ИИ написать код —
+          <span class="hero__accent">ты учишься думать как разработчик.</span>
+        </p>
+
+        <div class="slide-nav">
+          <div class="slide-nav__actions">
+            <button class="nav-btn nav-btn--ghost" id="back-slide" type="button" aria-controls="slide-cards">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6"/>
+              </svg>
+              <span>Назад к карточкам</span>
+            </button>
+            <button class="nav-btn nav-btn--primary" id="next-quiz" type="button" aria-controls="slide-quiz" aria-label="Далее — перейти к мини-квизу">
+              <span>Далее</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+          <p class="slide-nav__caption">Слайд 2 из 3</p>
+        </div>
+      </section>
+
+      <!-- ==================== СЛАЙД 3 · МИНИ-КВИЗ ==================== -->
+      <section class="slide slide--quiz" id="slide-quiz" aria-labelledby="quiz-title" hidden>
+        <header class="vibe__hero">
+          <p class="hero__badge">
+            <span class="hero__dot" aria-hidden="true"></span>
+           Мини-квиз
+          </p>
+          <h2 class="vibe__title" id="quiz-title" data-slide-heading tabindex="-1">Проверь <span class="hero__accent">себя</span></h2>
+          <p class="vibe__lead">
+            Пять коротких вопросов о технологиях, с которыми ты уже познакомился.
+            Выбери один вариант — сайт сразу покажет, верно ли ты ответил.
+          </p>
+        </header>
+
+        <div class="quiz" id="quiz">
+          <div class="quiz__play" id="quiz-play">
+            <div class="quiz__top">
+              <span class="quiz__progress-label" id="quiz-progress-label">Вопрос 1 из 5</span>
+              <span class="quiz__score" id="quiz-score">Правильно: 0</span>
+            </div>
+            <div class="quiz__progress-track" id="quiz-progress" role="progressbar" aria-label="Текущий вопрос" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+              <span class="quiz__progress-bar" id="quiz-progress-bar"></span>
+            </div>
+
+            <h3 class="quiz__question" id="quiz-question" tabindex="-1">Что такое HTML?</h3>
+            <div class="quiz__options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+
+            <div class="quiz__feedback" id="quiz-feedback" role="status" aria-live="polite" hidden>
+              <span class="quiz__feedback-icon" id="quiz-feedback-icon" aria-hidden="true"></span>
+              <div class="quiz__feedback-body">
+                <p class="quiz__feedback-title" id="quiz-feedback-title"></p>
+                <p class="quiz__feedback-text" id="quiz-feedback-text"></p>
+              </div>
+            </div>
+
+            <div class="quiz__actions" id="quiz-actions" hidden>
+              <button class="nav-btn nav-btn--primary quiz__next" id="quiz-next" type="button" hidden>
+                <span id="quiz-next-label">Следующий вопрос</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quiz-result" role="status" aria-live="polite" hidden>
+            <div class="quiz-result__ring" aria-hidden="true">
+              <span class="quiz-result__score">
+                <span class="quiz-result__count" id="quiz-result-count">0</span>
+                <span class="quiz-result__total">/ 5</span>
+              </span>
+            </div>
+            <h3 class="quiz-result__title" id="quiz-result-title">Отличный результат!</h3>
+            <p class="quiz-result__text" id="quiz-result-text"></p>
+            <button class="nav-btn nav-btn--primary quiz-result__restart" id="quiz-restart" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>Пройти ещё раз</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="slide-nav">
+          <div class="slide-nav__actions">
+            <button class="nav-btn nav-btn--ghost" id="back-quiz" type="button" aria-controls="slide-vibe">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6"/>
+              </svg>
+              <span>Назад к вайбкодингу</span>
+            </button>
+          </div>
+          <p class="slide-nav__caption">Слайд 3 из 3</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>Первый шаг в вайбкодинге · HTML · CSS · JavaScript</p>
+    </footer>
+  </div>
+
+  <!-- Скрипт тоже встроен: файл полностью самостоятельный -->
+  <script>
+// ============================================================
+//  Раскрывающиеся карточки
+//  Одновременно открыта только одна карточка.
+// ============================================================
+
+"use strict";
+
+const cards = Array.from(document.querySelectorAll(".card"));
+
+/**
+ * Переключает состояние одной карточки.
+ * @param {HTMLElement} card — элемент .card
+ * @param {boolean} isOpen — открыть (true) или закрыть (false)
+ */
+function setOpen(card, isOpen) {
+  const button = card.querySelector(".card__button");
+  const panel = card.querySelector(".card__panel");
+
+  // Класс управляет анимацией и свечением (см. style.css)
+  card.classList.toggle("is-open", isOpen);
+
+  // Доступность: сообщаем экранным дикторам, что описание раскрыто
+  button.setAttribute("aria-expanded", String(isOpen));
+  panel.setAttribute("aria-hidden", String(!isOpen));
+
+  // Закрытое описание исключаем из порядка обхода клавишей Tab
+  panel.inert = !isOpen;
+}
+
+// Клик по плитке: открыть её или свернуть
+cards.forEach((card) => {
+  const button = card.querySelector(".card__button");
+
+  button.addEventListener("click", () => {
+    // Если карточка уже открыта, повторный клик должен её закрыть
+    const shouldOpen = !card.classList.contains("is-open");
+
+    // Сначала закрываем все карточки — открытой останется только одна
+    cards.forEach((other) => setOpen(other, false));
+
+    if (shouldOpen) {
+      setOpen(card, true);
+    }
+  });
+});
+
+// Клавиша Escape закрывает открытое описание и возвращает фокус на плитку
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") {
+    return;
+  }
+
+  const openCard = cards.find((card) => card.classList.contains("is-open"));
+
+  if (!openCard) {
+    return;
+  }
+
+  setOpen(openCard, false);
+  openCard.querySelector(".card__button").focus();
+});
+
+// ============================================================
+//  Переключение слайдов: карточки → вайбкодинг → мини-квиз
+// ============================================================
+
+const slideCards = document.getElementById("slide-cards");
+const slideVibe = document.getElementById("slide-vibe");
+const slideQuiz = document.getElementById("slide-quiz");
+
+const nextSlideButton = document.getElementById("next-slide");
+const backSlideButton = document.getElementById("back-slide");
+const nextQuizButton = document.getElementById("next-quiz");
+const backQuizButton = document.getElementById("back-quiz");
+
+const slides = {
+  cards: {
+    element: slideCards,
+    title: "С чего начинается веб — учебный справочник"
+  },
+  vibe: {
+    element: slideVibe,
+    title: "Что такое вайбкодинг — С чего начинается веб"
+  },
+  quiz: {
+    element: slideQuiz,
+    title: "Проверь себя: мини-квиз — С чего начинается веб"
+  }
+};
+
+let activeSlide = "cards";
+
+/**
+ * Показывает выбранный слайд и прячет остальные.
+ * @param {"cards" | "vibe" | "quiz"} target — какой слайд показать
+ */
+function showSlide(target) {
+  const incoming = slides[target];
+
+  if (!incoming || !incoming.element.hidden) {
+    return;
+  }
+
+  const outgoing = slides[activeSlide];
+
+  // Уходя со слайда с карточками, сворачиваем открытые описания
+  if (activeSlide === "cards") {
+    cards.forEach((card) => setOpen(card, false));
+  }
+
+  outgoing.element.hidden = true;
+  outgoing.element.classList.remove("is-active", "is-entering");
+
+  incoming.element.hidden = false;
+  incoming.element.classList.add("is-active");
+
+  // Перезапускаем мягкую анимацию появления слайда
+  incoming.element.classList.remove("is-entering");
+  void incoming.element.offsetWidth;
+  incoming.element.classList.add("is-entering");
+
+  activeSlide = target;
+  document.title = incoming.title;
+  window.scrollTo(0, 0);
+
+  // Переносим фокус на заголовок нового слайда — удобно для клавиатуры
+  const heading = incoming.element.querySelector("[data-slide-heading]");
+
+  if (heading) {
+    heading.focus({ preventScroll: true });
+  }
+}
+
+nextSlideButton.addEventListener("click", () => showSlide("vibe"));
+backSlideButton.addEventListener("click", () => showSlide("cards"));
+nextQuizButton.addEventListener("click", () => showSlide("quiz"));
+backQuizButton.addEventListener("click", () => showSlide("vibe"));
+
+// ============================================================
+//  Мини-квиз на третьем слайде
+// ============================================================
+
+const quizQuestions = [
+  {
+    question: "Что такое HTML?",
+    options: [
+      "Язык стилей, который отвечает за цвета и шрифты",
+      "Язык разметки, который задаёт структуру страницы",
+      "Язык программирования для обработки кликов",
+      "Система контроля версий для кода"
+    ],
+    correct: 1,
+    explanation: "HTML — это язык разметки. Он задаёт скелет страницы: заголовки, абзацы, картинки, кнопки и другие блоки."
+  },
+  {
+    question: "Что такое CSS?",
+    options: [
+      "Язык стилей: описывает внешний вид и расположение блоков",
+      "Язык разметки для заголовков и абзацев",
+      "Скрипт, который оживляет кнопки на странице",
+      "Хранилище истории изменений проекта"
+    ],
+    correct: 0,
+    explanation: "CSS — это каскадные таблицы стилей. Они отвечают за цвета, шрифты, отступы и то, как блоки расположены на странице."
+  },
+  {
+    question: "За что отвечает JavaScript?",
+    options: [
+      "Только за цвета и шрифты",
+      "За структуру страницы из абзацев и картинок",
+      "За поведение страницы: реакцию на клики и изменение содержимого",
+      "За историю изменений кода"
+    ],
+    correct: 2,
+    explanation: "JavaScript оживляет страницу: следит за кликами, меняет содержимое, отправляет запросы на сервер и запускает анимации."
+  },
+  {
+    question: "Что делает Git?",
+    options: [
+      "Рисует неоновые рамки на сайте",
+      "Сохраняет историю изменений и позволяет вернуться к рабочей версии",
+      "Ускоряет загрузку изображений",
+      "Создаёт компоненты интерфейса"
+    ],
+    correct: 1,
+    explanation: "Git — это система контроля версий. Она сохраняет снимки проекта, поэтому можно вернуться назад или работать над кодом вместе с другими."
+  },
+  {
+    question: "Для чего нужен React?",
+    options: [
+      "Для описания внешнего вида страницы на CSS",
+      "Для хранения версий проекта",
+      "Для создания базы данных",
+      "Для сборки интерфейса из переиспользуемых компонентов"
+    ],
+    correct: 3,
+    explanation: "React помогает собирать интерфейс из готовых кусочков — компонентов. Один раз описал карточку — и используешь её снова с другими данными."
+  }
+];
+
+const quiz = document.getElementById("quiz");
+const quizPlay = document.getElementById("quiz-play");
+const quizResult = document.getElementById("quiz-result");
+const quizProgressLabel = document.getElementById("quiz-progress-label");
+const quizProgressTrack = document.getElementById("quiz-progress");
+const quizProgressBar = document.getElementById("quiz-progress-bar");
+const quizScoreLabel = document.getElementById("quiz-score");
+const quizQuestion = document.getElementById("quiz-question");
+const quizOptions = document.getElementById("quiz-options");
+const quizFeedback = document.getElementById("quiz-feedback");
+const quizFeedbackIcon = document.getElementById("quiz-feedback-icon");
+const quizFeedbackTitle = document.getElementById("quiz-feedback-title");
+const quizFeedbackText = document.getElementById("quiz-feedback-text");
+const quizActions = document.getElementById("quiz-actions");
+const quizNextButton = document.getElementById("quiz-next");
+const quizNextLabel = document.getElementById("quiz-next-label");
+const quizResultCount = document.getElementById("quiz-result-count");
+const quizResultTitle = document.getElementById("quiz-result-title");
+const quizResultText = document.getElementById("quiz-result-text");
+const quizRestartButton = document.getElementById("quiz-restart");
+
+const QUIZ_LETTERS = ["А", "Б", "В", "Г"];
+
+const ICON_CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const ICON_CROSS = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizLocked = false;
+
+/**
+ * Рисует текущий вопрос и варианты ответа.
+ * Карточка возвращается в состояние «ждём ответ».
+ */
+function renderQuestion() {
+  const item = quizQuestions[quizIndex];
+
+  quizLocked = false;
+  quizPlay.hidden = false;
+  quizResult.hidden = true;
+  quiz.classList.remove("is-answered");
+
+  quizProgressLabel.textContent = `Вопрос ${quizIndex + 1} из ${quizQuestions.length}`;
+  quizProgressTrack.setAttribute("aria-valuenow", String(quizIndex + 1));
+  quizProgressTrack.setAttribute("aria-valuetext", `Вопрос ${quizIndex + 1} из ${quizQuestions.length}`);
+  quizProgressBar.style.width = `${((quizIndex + 1) / quizQuestions.length) * 100}%`;
+  quizScoreLabel.textContent = `Правильно: ${quizScore}`;
+
+  quizQuestion.textContent = item.question;
+  quizOptions.innerHTML = item.options
+    .map(
+      (option, index) => `
+        <button class="quiz-option" type="button" data-index="${index}">
+          <span class="quiz-option__letter" aria-hidden="true">${QUIZ_LETTERS[index]}</span>
+          <span class="quiz-option__text">${option}</span>
+          <span class="quiz-option__mark" aria-hidden="true">
+            ${ICON_CHECK}
+            ${ICON_CROSS}
+          </span>
+        </button>`
+    )
+    .join("");
+
+  quizFeedback.hidden = true;
+  quizFeedback.className = "quiz__feedback";
+  quizFeedbackIcon.innerHTML = "";
+  quizFeedbackTitle.textContent = "";
+  quizFeedbackText.textContent = "";
+
+  quizActions.hidden = true;
+  quizNextButton.hidden = true;
+  quizNextLabel.textContent =
+    quizIndex === quizQuestions.length - 1 ? "Показать результат" : "Следующий вопрос";
+}
+
+/**
+ * Проверяет выбранный вариант и показывает галочку или крестик.
+ * @param {number} selectedIndex — номер выбранного варианта
+ */
+function handleAnswer(selectedIndex) {
+  if (quizLocked) {
+    return;
+  }
+
+  quizLocked = true;
+
+  const item = quizQuestions[quizIndex];
+  const isCorrect = selectedIndex === item.correct;
+  const optionButtons = Array.from(quizOptions.querySelectorAll(".quiz-option"));
+
+  optionButtons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === item.correct) {
+      button.classList.add("is-correct");
+    }
+
+    if (index === selectedIndex && !isCorrect) {
+      button.classList.add("is-wrong");
+    }
+  });
+
+  quiz.classList.add("is-answered");
+
+  if (isCorrect) {
+    quizScore += 1;
+  }
+
+  quizScoreLabel.textContent = `Правильно: ${quizScore}`;
+
+  quizFeedback.className = `quiz__feedback ${isCorrect ? "is-correct" : "is-wrong"}`;
+  quizFeedbackIcon.innerHTML = isCorrect ? ICON_CHECK : ICON_CROSS;
+  quizFeedbackTitle.textContent = isCorrect ? "Верно!" : "Не совсем";
+  quizFeedbackText.textContent = isCorrect
+    ? item.explanation
+    : `Правильный ответ подсвечен зелёным. ${item.explanation}`;
+  quizFeedback.hidden = false;
+
+  quizActions.hidden = false;
+  quizNextButton.hidden = false;
+  quizNextButton.focus({ preventScroll: true });
+}
+
+/** Подбирает доброе сообщение по количеству правильных ответов. */
+function getQuizResultMessage() {
+  const total = quizQuestions.length;
+
+  if (quizScore === total) {
+    return {
+      title: "Идеально!",
+      text: `Ты ответил правильно на все ${total} вопросов. Основы веб-разработки у тебя уже в кармане.`
+    };
+  }
+
+  if (quizScore >= 4) {
+    return {
+      title: "Отличный результат!",
+      text: `Ты ответил правильно на ${quizScore} из ${total} вопросов. Ещё немного практики — и будет максимум.`
+    };
+  }
+
+  if (quizScore === 3) {
+    return {
+      title: "Хороший результат!",
+      text: `Правильных ответов: ${quizScore} из ${total}. Ты уже понимаешь главное, а разбор ошибок поможет закрепить материал.`
+    };
+  }
+
+  if (quizScore >= 1) {
+    return {
+      title: "Хорошее начало!",
+      text: `Правильных ответов: ${quizScore} из ${total}. Загляни ещё раз в карточки и слайд о вайбкодинге — и попробуй снова.`
+    };
+  }
+
+  return {
+    title: "Не сдавайся!",
+    text: `Пока 0 из ${total}, но это только начало. Вернись к карточкам, разберись в технологиях — и обязательно попробуй ещё раз.`
+  };
+}
+
+/** Показывает итоговый экран со счётом. */
+function showQuizResult() {
+  const result = getQuizResultMessage();
+
+  quizPlay.hidden = true;
+  quizResult.hidden = false;
+  quizProgressBar.style.width = "100%";
+  quizResultCount.textContent = String(quizScore);
+  quizResultTitle.textContent = result.title;
+  quizResultText.textContent = result.text;
+  quizRestartButton.focus({ preventScroll: true });
+}
+
+quizOptions.addEventListener("click", (event) => {
+  const button = event.target.closest(".quiz-option");
+
+  if (!button || quizLocked || button.disabled) {
+    return;
+  }
+
+  handleAnswer(Number(button.dataset.index));
+});
+
+quizNextButton.addEventListener("click", () => {
+  if (!quizLocked) {
+    return;
+  }
+
+  if (quizIndex < quizQuestions.length - 1) {
+    quizIndex += 1;
+    renderQuestion();
+    quizQuestion.focus({ preventScroll: true });
+  } else {
+    showQuizResult();
+  }
+});
+
+quizRestartButton.addEventListener("click", () => {
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuestion();
+  quizQuestion.focus({ preventScroll: true });
+});
+
+// Первый вопрос готов сразу после загрузки страницы
+renderQuestion();
+
+  </script>
+</body>
+</html>
